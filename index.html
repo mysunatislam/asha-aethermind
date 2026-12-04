@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asha · Care companion mockup</title>
+<meta name="description" content="Static frontend mockup of Asha, a care companion that lets people who cannot speak or move ask for help with their eyes, hands or voice. AetherMind 2026 Round 1.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="mock-banner" role="note"><span data-t="banner">Static mockup for AetherMind 2026 Round 1. No camera, no AI and no data leave this page. Everything shown is sample data.</span></div>
+
+<header class="top">
+  <a class="brand" href="#/"><span class="logo" aria-hidden="true">✦</span> Asha</a>
+  <nav class="nav">
+    <a href="#/patient" data-t="navPatient">Patient</a>
+    <a href="#/caregiver" data-t="navCare">Caregiver</a>
+    <a href="#/wellbeing" data-t="navWell">Wellbeing</a>
+    <a href="#/about" data-t="navAbout">How it works</a>
+    <button class="lang" id="lang" type="button" aria-label="Switch language">বাংলা</button>
+  </nav>
+</header>
+
+<main id="app" tabindex="-1">
+
+<!-- Landing -->
+<section class="view" data-view="/">
+  <div class="hero">
+    <p class="eyebrow" data-t="eyebrow">Medical and Healthcare · UN SDG 3.8</p>
+    <h1 data-t="heroTitle">A voice for people who cannot speak or move.</h1>
+    <p class="lead" data-t="heroLead">After a stroke, with ALS, cerebral palsy or a spinal injury, many people in Bangladesh cannot call for help. Asha turns a phone camera into a way to ask: by looking, blinking, a hand sign or a few spoken words. A family member gets the request on their own phone.</p>
+    <div class="cta">
+      <a class="btn primary" href="#/patient" data-t="ctaPatient">Try the patient screen</a>
+      <a class="btn" href="#/caregiver" data-t="ctaCare">See the caregiver side</a>
+    </div>
+  </div>
+  <h2 class="section-h" data-t="flowH">The core flow</h2>
+  <ol class="card steps">
+    <li><b data-t="s1b">Choose a way to ask.</b> <span data-t="s1">Eyes, blinks, hand signs or voice, set up once with the family.</span></li>
+    <li><b data-t="s2b">Pick what you need.</b> <span data-t="s2">Water, toilet, pain, turn me, call family, or spell a message.</span></li>
+    <li><b data-t="s3b">Confirm.</b> <span data-t="s3">Nothing is sent until the person confirms, so a stray blink never raises an alarm.</span></li>
+    <li><b data-t="s4b">Family is told.</b> <span data-t="s4">The caregiver's phone shows the request; the patient sees Sent, Received, Acknowledged.</span></li>
+  </ol>
+</section>
+
+<!-- Patient -->
+<section class="view" data-view="/patient" hidden>
+  <div class="row-head">
+    <div>
+      <p class="eyebrow" data-t="patEyebrow">Patient · Rahima, 62 (sample)</p>
+      <h1 data-t="patTitle">What do you need?</h1>
+    </div>
+    <div class="mode" role="tablist" aria-label="Way to ask">
+      <button role="tab" aria-selected="true" data-mode="eyes" data-t="mEyes">Eyes</button>
+      <button role="tab" aria-selected="false" data-mode="hands" data-t="mHands">Hands</button>
+      <button role="tab" aria-selected="false" data-mode="voice" data-t="mVoice">Voice</button>
+    </div>
+  </div>
+  <p class="hint" id="modeHint" data-t="hintEyes">Look at a tile and blink twice to choose it. In this mockup, click or tap.</p>
+
+  <div class="tiles" id="tiles">
+    <button class="tile" data-need="water"><span class="ico" aria-hidden="true">💧</span><span data-t="nWater">Water</span></button>
+    <button class="tile" data-need="toilet"><span class="ico" aria-hidden="true">🚻</span><span data-t="nToilet">Toilet</span></button>
+    <button class="tile" data-need="pain"><span class="ico" aria-hidden="true">🩹</span><span data-t="nPain">I am in pain</span></button>
+    <button class="tile" data-need="turn"><span class="ico" aria-hidden="true">🛏️</span><span data-t="nTurn">Turn me</span></button>
+    <button class="tile" data-need="family"><span class="ico" aria-hidden="true">👪</span><span data-t="nFamily">Call family</span></button>
+    <a class="tile" href="#/type"><span class="ico" aria-hidden="true">⌨️</span><span data-t="nType">Spell a message</span></a>
+  </div>
+
+  <div class="card status" id="status" hidden>
+    <p class="status-msg" id="statusMsg"></p>
+    <ol class="track">
+      <li id="tSent" data-t="tSent">Sent</li>
+      <li id="tRecv" data-t="tRecv">Received</li>
+      <li id="tAck" data-t="tAck">Acknowledged</li>
+    </ol>
+  </div>
+  <p class="foot-note" data-t="patFoot">Urgent help? Asha is not an emergency service. Call 999.</p>
+</section>
+
+<!-- Eye typing -->
+<section class="view" data-view="/type" hidden>
+  <p class="eyebrow" data-t="typeEyebrow">Spell with your eyes</p>
+  <h1 data-t="typeTitle">Choose a group, then a letter</h1>
+  <p class="hint" data-t="typeHint">Large groups need fewer precise looks. Word suggestions save effort.</p>
+  <div class="card typed"><span id="typed"></span><span class="caret" aria-hidden="true"></span></div>
+  <div class="suggest" id="suggest"></div>
+  <div class="groups" id="groups"></div>
+  <div class="cta">
+    <button class="btn" id="back" type="button" data-t="tBack">Back</button>
+    <button class="btn" id="space" type="button" data-t="tSpace">Space</button>
+    <button class="btn" id="del" type="button" data-t="tDel">Delete</button>
+    <button class="btn primary" id="sendTyped" type="button" data-t="tSend">Send to family</button>
+  </div>
+</section>
+
+<!-- Caregiver -->
+<section class="view" data-view="/caregiver" hidden>
+  <p class="eyebrow" data-t="cgEyebrow">Caregiver · Karim (son, sample)</p>
+  <h1 data-t="cgTitle">Requests</h1>
+  <ul class="card list" id="requests"></ul>
+  <h2 class="section-h" data-t="cgPeople">People you care for</h2>
+  <ul class="card list">
+    <li><div><b>Rahima</b><span class="meta" data-t="cgR">Stroke recovery · Eyes and voice · Home, Mirpur</span></div><span class="pill ok" data-t="online">Online</span></li>
+    <li><div><b>Abdul</b><span class="meta" data-t="cgA">ALS · Eyes only · Home, Sylhet</span></div><span class="pill" data-t="lastSeen">Seen 2 h ago</span></li>
+  </ul>
+</section>
+
+<!-- Wellbeing -->
+<section class="view" data-view="/wellbeing" hidden>
+  <p class="eyebrow" data-t="wbEyebrow">Daily wellbeing · sample week</p>
+  <h1 data-t="wbTitle">Small, steady progress</h1>
+  <ul class="card list">
+    <li><div><b data-t="wbMove">Move</b><span class="meta" data-t="wbMoveM">Guided chair exercises with on-screen form tips</span></div><span class="num">4 / 5 <small data-t="days">days</small></span></li>
+    <li><div><b data-t="wbFood">Nutrition</b><span class="meta" data-t="wbFoodM">Log Bangladeshi meals by picture: rice, dal, fish, shak</span></div><span class="num">1,640 <small>kcal</small></span></li>
+    <li><div><b data-t="wbBreath">Breathing check</b><span class="meta" data-t="wbBreathM">Resting breaths per minute, shared with family</span></div><span class="num">16 <small>/min</small></span></li>
+  </ul>
+  <div class="card chart" aria-label="Move sessions this week (sample)">
+    <div class="bars">
+      <span style="--h:60%"><i>Sat</i></span><span style="--h:80%"><i>Sun</i></span><span style="--h:0%"><i>Mon</i></span><span style="--h:70%"><i>Tue</i></span><span style="--h:90%"><i>Wed</i></span><span style="--h:40%"><i>Thu</i></span><span style="--h:0%"><i>Fri</i></span>
+    </div>
+    <p class="meta" data-t="chartNote">Minutes of guided movement per day (sample data)</p>
+  </div>
+</section>
+
+<!-- About -->
+<section class="view" data-view="/about" hidden>
+  <p class="eyebrow" data-t="abEyebrow">How Asha will work</p>
+  <h1 data-t="abTitle">Built for low-cost phones and Bangla speakers</h1>
+  <h2 class="section-h" data-t="abArch">Planned architecture (built Dec 11–20)</h2>
+  <ul class="card list arch">
+    <li><div><b data-t="a1b">On-device sensing</b><span class="meta" data-t="a1">Face, eye and hand landmarks run in the browser, so camera images never leave the phone.</span></div></li>
+    <li><div><b data-t="a2b">Request service</b><span class="meta" data-t="a2">Sends confirmed requests to the family's phones with Sent, Received and Acknowledged receipts.</span></div></li>
+    <li><div><b data-t="a3b">Bangla assistant</b><span class="meta" data-t="a3">Turns unclear speech or short typed words into a full sentence the person confirms before it is sent.</span></div></li>
+    <li><div><b data-t="a4b">Progressive web app</b><span class="meta" data-t="a4">Opens from a link on any Android phone; no app store or special hardware needed.</span></div></li>
+  </ul>
+  <h2 class="section-h" data-t="abSdg">UN SDG target 3.8</h2>
+  <p class="card pad" data-t="sdg">Universal health coverage includes access to care for people with severe disabilities. We will measure: people using Asha each week, requests answered within 5 minutes, and caregivers reporting less night-time checking.</p>
+  <h2 class="section-h" data-t="abPlans">Plans</h2>
+  <ul class="card list">
+    <li><div><b data-t="pFree">Free</b><span class="meta" data-t="pFreeM">Core requests for one patient and one caregiver</span></div><span class="num">৳0</span></li>
+    <li><div><b data-t="pFamily">Plus</b><span class="meta" data-t="pFamilyM">Eye typing, wellbeing, up to 5 caregivers</span></div><span class="num">$5<small data-t="perMonth">/month</small></span></li>
+    <li><div><b data-t="pClinic">Pro</b><span class="meta" data-t="pClinicM">Several patients, a care team and weekly reports</span></div><span class="num">$12<small data-t="perMonth">/month</small></span></li>
+  </ul>
+  <p class="foot-note" data-t="abFoot">Asha is an assistive communication tool, not a medical device or an emergency service.</p>
+</section>
+
+</main>
+
+<div class="dialog-wrap" id="dlg" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
+    <h2 id="dlgTitle"></h2>
+    <p id="dlgText" data-t="dlgText">Send this to Karim (son)?</p>
+    <div class="cta">
+      <button class="btn" id="dlgNo" type="button" data-t="no">No, go back</button>
+      <button class="btn primary" id="dlgYes" type="button" data-t="yes">Yes, send</button>
+    </div>
+  </div>
+</div>
+
+<footer class="foot"><span>Asha · AetherMind 2026 · <a href="https://github.com/mysunatislam/asha-aethermind">Source (MIT)</a></span></footer>
+<script src="app.js"></script>
+</body>
+</html>
