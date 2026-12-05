@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="mock-banner" role="note"><span data-t="banner">Static mockup for AetherMind 2026 Round 1. No camera, no AI and no data leave this page. Everything shown is sample data.</span></div>
+<div class="mock-banner" role="note"><span data-t="banner">Static mockup for AetherMind 2026 Round 1. No camera, no AI and no data leave this page. Face and hand tracking are simulated animations, and everything shown is sample data.</span></div>
 
 <header class="top">
   <a class="brand" href="#/" aria-label="Asha home"><img class="logo" src="assets/asha-icon.png" alt=""><picture><source srcset="assets/asha-wordmark-dark.png" media="(prefers-color-scheme: dark)"><img class="wordmark" src="assets/asha-wordmark.png" alt="Asha"></picture></a>
@@ -51,14 +51,34 @@
       <h1 data-t="patTitle">What do you need?</h1>
     </div>
     <div class="mode" role="tablist" aria-label="Way to ask">
-      <button role="tab" aria-selected="true" data-mode="eyes" data-t="mEyes">Eyes</button>
-      <button role="tab" aria-selected="false" data-mode="hands" data-t="mHands">Hands</button>
+      <button role="tab" aria-selected="true" data-mode="eyes" data-t="mEyes">FaceSpeak</button>
+      <button role="tab" aria-selected="false" data-mode="hands" data-t="mHands">FingerSpeak</button>
       <button role="tab" aria-selected="false" data-mode="voice" data-t="mVoice">Voice</button>
     </div>
   </div>
-  <p class="hint" id="modeHint" data-t="hintEyes">Look at a tile and blink twice to choose it. In this mockup, click or tap.</p>
+  <p class="hint" id="modeHint" data-t="hintEyes">Look at a tile and blink twice to choose it; a long blink sends. Or tap a tile.</p>
+
+  <!-- Simulated sensing: an animation only. No camera is opened and no model runs. -->
+  <div class="card sense" id="sense">
+    <div class="cam" aria-label="Simulated camera view">
+      <svg id="senseSvg" viewBox="0 0 360 180" role="img" aria-hidden="true"></svg>
+      <div class="sense-read">
+        <span class="sense-live"><i></i><b id="senseState" data-t="sTracking">Tracking</b></span>
+        <div class="sense-sign" id="senseSign">👀</div>
+        <p class="sense-label" id="senseLabel"></p>
+        <div class="meter"><i id="senseMeter"></i></div>
+        <p class="sense-sub" id="senseSub"></p>
+      </div>
+      <span class="cam-tag" data-t="camTag">Simulated camera · no video is captured</span>
+    </div>
+    <div class="sense-ctl">
+      <button class="btn primary sm" id="demoBtn" type="button" data-t="demo">▶ Play demo</button>
+      <div class="chips" id="chips"></div>
+    </div>
+  </div>
 
   <div class="tiles" id="tiles">
+    <span class="gaze-ring" id="gazeRing" aria-hidden="true" hidden></span>
     <button class="tile" data-need="water"><span class="ico" aria-hidden="true">💧</span><span data-t="nWater">Water</span></button>
     <button class="tile" data-need="toilet"><span class="ico" aria-hidden="true">🚻</span><span data-t="nToilet">Toilet</span></button>
     <button class="tile" data-need="pain"><span class="ico" aria-hidden="true">🩹</span><span data-t="nPain">I am in pain</span></button>
@@ -151,6 +171,9 @@
   <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
     <h2 id="dlgTitle"></h2>
     <p id="dlgText" data-t="dlgText">Send this to Karim (son)?</p>
+    <p class="dlg-how" id="dlgHow" hidden></p>
+    <button class="chip-sim" id="dlgSim" type="button" hidden></button>
+    <div class="meter dlg-meter" id="dlgMeterWrap" hidden><i id="dlgMeter"></i></div>
     <div class="cta">
       <button class="btn" id="dlgNo" type="button" data-t="no">No, go back</button>
       <button class="btn primary" id="dlgYes" type="button" data-t="yes">Yes, send</button>

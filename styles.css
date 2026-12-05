@@ -80,3 +80,35 @@ h1{font-size:clamp(26px,5vw,38px);line-height:1.2;margin:4px 0 12px}
 [hidden]{display:none!important}
 @media (max-width:560px){.nav{gap:12px}.tile{min-height:120px}}
 @media (prefers-reduced-motion:reduce){.tile,.caret{transition:none;animation:none}}
+/* Simulated FaceSpeak / FingerSpeak panel (animation only: no camera, no model) */
+.sense{margin:0 0 16px;padding:10px;overflow:hidden}
+.cam{position:relative;height:184px;border-radius:12px;overflow:hidden;background:radial-gradient(circle at 32% 45%,#2b3f73 0%,#15224a 55%,#0b1433 100%)}
+.cam svg{position:absolute;inset:0;width:100%;height:100%}
+.cam::before,.cam::after{content:"";position:absolute;width:18px;height:18px;border:2px solid rgba(143,211,255,.55);pointer-events:none}
+.cam::before{left:10px;top:10px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}
+.cam::after{right:10px;bottom:10px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.sense-read{position:absolute;right:12px;top:12px;width:44%;color:#eaf1ff;display:flex;flex-direction:column;gap:4px}
+.sense-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#9fdcff;letter-spacing:.03em}
+.sense-live i{width:8px;height:8px;border-radius:50%;background:#33d17a;box-shadow:0 0 0 3px rgba(51,209,122,.25);animation:pulse 1.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.sense-sign{font-size:34px;line-height:1.1;min-height:38px}
+.sense-label{margin:0;font-weight:700;font-size:15px;line-height:1.3;min-height:20px}
+.sense-sub{margin:0;font-size:12px;color:#b8c8ec;min-height:16px}
+.meter{height:7px;border-radius:99px;background:rgba(255,255,255,.18);overflow:hidden}
+.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5ac8ff,#33d17a)}
+.cam-tag{position:absolute;left:12px;bottom:8px;font-size:11px;color:#9fb3e0;background:rgba(11,20,51,.55);padding:2px 8px;border-radius:99px}
+.sense-ctl{display:flex;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap}
+.btn.sm{min-height:38px;padding:0 14px;font-size:15px;border-radius:10px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:99px;padding:6px 11px;font:inherit;font-size:14px;cursor:pointer}
+.chips button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.tiles{position:relative}
+.gaze-ring{position:absolute;left:0;top:0;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;border:3px solid var(--accent);box-shadow:0 0 0 7px rgba(26,90,245,.16),inset 0 0 0 7px rgba(26,90,245,.10);pointer-events:none;z-index:2;transition:left .7s cubic-bezier(.4,0,.2,1),top .7s cubic-bezier(.4,0,.2,1)}
+.gaze-ring::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--accent)}
+.tile.chosen{border-color:var(--accent);background:var(--accent-soft);transform:scale(1.03)}
+.dlg-how{margin:4px 0 8px;color:var(--accent);font-weight:600;font-size:15px}
+.dlg-meter{background:var(--accent-soft);margin-bottom:4px}
+@media (max-width:560px){.tile{min-height:100px;font-size:18px}.ico{font-size:32px}}
+@media (prefers-reduced-motion:reduce){.gaze-ring{transition:none}.sense-live i{animation:none}}
+.chip-sim{display:inline-block;border:1px dashed var(--accent);background:var(--accent-soft);color:var(--ink);border-radius:99px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;margin:0 0 10px}
+.chip-sim:focus-visible{outline:3px solid var(--accent);outline-offset:2px}

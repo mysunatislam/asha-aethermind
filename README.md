@@ -18,12 +18,16 @@ This repository holds only the **static frontend mockup** allowed for Round 1 (r
 
 There is **no backend, no database, no API integration and no AI/ML code** here. The camera is never opened. Requests are kept in page memory and "delivery" (Sent, Received, Acknowledged) is simulated with timers. Word suggestions in eye typing come from a fixed list. All people and numbers are sample data.
 
+**FaceSpeak and FingerSpeak are simulated.** The patient screen shows a drawn face and a drawn hand with landmark dots, moved by a script (`app.js`, "Simulated FaceSpeak and FingerSpeak"). Nothing is detected: the "camera" panel is an SVG animation, and the gaze, blinks and hand signs are pre-set poses. It shows the planned interaction only; real face and hand tracking will be written in the build phase.
+
 ## Core user flow to try
 
-1. **Patient** → pick a tile (for example Water) → confirm → watch Sent, Received, Acknowledged.
-2. **Patient → Spell a message** → pick a letter group, then a letter, or a suggested word → Send to family.
-3. **Caregiver** → see incoming requests and tap "I'm coming".
-4. Switch **বাংলা / English** at the top right.
+1. **Patient → FaceSpeak** → press **Play demo**: the gaze ring moves to a tile, two blinks choose it, a long blink sends it. Or use the Look / Blink twice / Long blink buttons.
+2. **Patient → FingerSpeak** → press **Play demo**: two fingers choose Water and a thumbs up sends it. Or tap a sign (✌ Water, ☝ Toilet, ✊ Pain, 🖐 Call family, 👍 Yes).
+3. Any tile can also be tapped → confirm → watch Sent, Received, Acknowledged.
+4. **Patient → Spell a message** → pick a letter group, then a letter, or a suggested word → Send to family.
+5. **Caregiver** → see incoming requests and tap "I'm coming".
+6. Switch **বাংলা / English** at the top right.
 
 Run locally: open `index.html` in a browser, or `python3 -m http.server` in this folder.
 
@@ -36,6 +40,7 @@ On-device face, eye and hand landmark sensing in the browser (camera images stay
 - **In this mockup:** none. No AI model, AI API or external API is called.
 - **Planned for the build phase:** browser-based landmark models (such as Google MediaPipe) for eye, face and hand sensing, and a large language model API for the Bangla assistant. The exact providers will be listed here when that code is added.
 - **Used to make this repository:** Anthropic's Claude (Claude Code) helped write the mockup and this README; the team reviewed it.
+- **Used to make the 3-minute pitch video:** Google Gemini generated the short scenes labelled "AI-generated · illustrative" on screen. The app screens in the video are this mockup.
 
 ## Disclaimer
 
